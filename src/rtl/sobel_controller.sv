@@ -15,7 +15,6 @@ module sobel_controller #(
     output logic       first,
     output logic       write,
     output logic       flush
-    //output logic       zero_row
 );
 
     localparam int K_W = $clog2(IMG_WIDTH);
