@@ -14,7 +14,6 @@ module sobel_writer #(
     input  logic               first,
     input  logic               write,
     input  logic               flush,
-//    input  logic               zero_row,
 
     output logic               obuf_wr_en,
     output logic [BUF_AW-1:0]  obuf_wr_addr,
@@ -26,7 +25,6 @@ module sobel_writer #(
         STORE_2 = 2'd1,
         STORE_4 = 2'd2,
         FLUSH   = 2'd3
-//        ZERO    = 3'd4
     } state_t;
 
     state_t             state_q, state_d;
@@ -54,9 +52,6 @@ module sobel_writer #(
                 end else if (write) begin
                     state_d = STORE_4;
                 end
-                // end else if (zero_row) begin
-                //     state_d = ZERO;
-                // end
             end
             STORE_2: begin
                 carry_d = {pixel_3, pixel_2, 8'b0};
@@ -71,12 +66,8 @@ module sobel_writer #(
             FLUSH: begin
                 wr_en   = 1'b1;
                 wr_data = {8'b0, carry_q};
-                state_d = /*zero_row ? ZERO :*/ IDLE;
+                state_d = IDLE;
             end
-            // ZERO: begin
-            //     wr_en   = 1'b1;
-            //     state_d = zero_row ? ZERO : IDLE;
-            // end
             default: state_d = IDLE;
         endcase
 
